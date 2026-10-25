@@ -103,7 +103,7 @@ class uart_base_test extends uvm_test;
                 scenario_checks++;
                 return;
             end
-            // Poll once per bit, rather than generating millions of AHB reads.
+            // poll once per bit
             #(uart_cfg.bit_period());
         end
         while ($realtime < deadline);
@@ -181,7 +181,7 @@ class uart_base_test extends uvm_test;
         while (env.scoreboard.tx_compares < count && $realtime < deadline) #(uart_cfg.bit_period());
         if (env.scoreboard.tx_compares < count)
             `uvm_error("TX_TIMEOUT", "Expected TX frames did not arrive")
-        // Catch extra output and let the last full stop interval complete.
+        // wait 1 more frame to catch extra output
         #(uart_cfg.frame_period());
         clocks(2);
     endtask

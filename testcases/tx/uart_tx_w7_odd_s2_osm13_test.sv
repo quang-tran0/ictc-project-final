@@ -1,0 +1,18 @@
+// VPlan 4.36: TX 7O2 / 13x
+class uart_tx_w7_odd_s2_osm13_test extends uart_base_test;
+    `uvm_component_utils(uart_tx_w7_odd_s2_osm13_test)
+
+    function new(string name = "uart_tx_w7_odd_s2_osm13_test", uvm_component parent = null);
+        super.new(name, parent);
+    endfunction
+
+    virtual task run_scenario();
+        minimum_tx = 2;
+        configure_uart(7, UART_PARITY_ODD, 2, 13, 67);
+        // send 2 frames so the 2nd stop bit can be checked
+        transmit('{8'h55, 8'h55});
+        wait_tx(2);
+
+        random_serial_frames(0);
+    endtask
+endclass
